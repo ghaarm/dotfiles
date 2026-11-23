@@ -527,30 +527,14 @@ alias pianwin="qmk compile -kb beekeeb/piantor_pro -km piantor_win"
 ploopy180() {
   local SOURCE_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/!Docs iCloud/qmk-icloud"
   local QMK_DIR="/private/tmp/ploopy-qmk-build"
+  local TOOLCHAIN="/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/bin"
   local KEYMAP="ploopy-mac-180"
 
   rsync -a \
     "$SOURCE_DIR/$KEYMAP/" \
     "$QMK_DIR/keyboards/ploopyco/aplus/keymaps/$KEYMAP/" &&
 
-    PATH="/private/tmp/arm-gnu-toolchain/Payload/bin:$PATH" \
-    make -C "$QMK_DIR" "ploopyco/aplus/rev2_001:$KEYMAP" &&
-
-    cp "$QMK_DIR/ploopyco_aplus_rev2_001_${KEYMAP}.uf2" \
-    "$SOURCE_DIR/"
-}
-
-# Ploopy A+ – 90°-Konfiguration kompilieren
-ploopy90() {
-  local SOURCE_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/!Docs iCloud/qmk-icloud"
-  local QMK_DIR="/private/tmp/ploopy-qmk-build"
-  local KEYMAP="ploopy-mac-90"
-
-  rsync -a \
-    "$SOURCE_DIR/$KEYMAP/" \
-    "$QMK_DIR/keyboards/ploopyco/aplus/keymaps/$KEYMAP/" &&
-
-    PATH="/private/tmp/arm-gnu-toolchain/Payload/bin:$PATH" \
+    PATH="$TOOLCHAIN:$PATH" \
     make -C "$QMK_DIR" "ploopyco/aplus/rev2_001:$KEYMAP" &&
 
     cp "$QMK_DIR/ploopyco_aplus_rev2_001_${KEYMAP}.uf2" \
@@ -558,22 +542,6 @@ ploopy90() {
 }
 
 
-# Ploopy A+ – 120°-Konfiguration kompilieren
-ploopy120() {
-  local SOURCE_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/!Docs iCloud/qmk-icloud"
-  local QMK_DIR="/private/tmp/ploopy-qmk-build"
-  local KEYMAP="ploopy-mac-120"
-
-  rsync -a \
-    "$SOURCE_DIR/$KEYMAP/" \
-    "$QMK_DIR/keyboards/ploopyco/aplus/keymaps/$KEYMAP/" &&
-
-    PATH="/private/tmp/arm-gnu-toolchain/Payload/bin:$PATH" \
-    make -C "$QMK_DIR" "ploopyco/aplus/rev2_001:$KEYMAP" &&
-
-    cp "$QMK_DIR/ploopyco_aplus_rev2_001_${KEYMAP}.uf2" \
-    "$SOURCE_DIR/"
-}
 
 
 # ---- Eza (better ls) -----

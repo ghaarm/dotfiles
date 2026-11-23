@@ -10,7 +10,7 @@ local sources = {
   icloud = {
     label = "iCloud",
 
-    root = vim.fs.joinpath(vim.fn.expand("~"), "Library", "Mobile Documents", "com~apple~CloudDocs"),
+    root = vim.fs.joinpath(vim.fn.expand("~"), "Library", "Mobile Documents"),
 
     cache_file = vim.fs.joinpath(cache_dir, "icloud-directories.txt"),
 
