@@ -370,7 +370,7 @@ fpick() {
 
   case "$source" in
     icloud)
-      root="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
+      root="$HOME/Library/Mobile Documents"
       index="$NVIM_INDEX_CACHE/icloud-directories.txt"
       fd_args=(--hidden --no-ignore --exclude .git)
       ;;

@@ -3,7 +3,8 @@
 
 local M = {}
 
-local search_root = "/Users/g/Library/Mobile Documents/com~apple~CloudDocs"
+local directory_index = require("core.functions.directory-index")
+local search_root = directory_index.get_root("icloud")
 
 local function to_absolute_dir(path)
   if not path or path == "" then
