@@ -35,6 +35,8 @@
 
 # Application-specific local data
 avante.md
+AGENTS.md
+todo-conf.md
 
 # Migration backups created while adopting GNU Stow
 .migration-backup/
