@@ -19,4 +19,7 @@ PEEP
 QCare
 RSI
 Tracheostoma
+Tachykardie
+Tachykardien
 Vasopressor
+ventrikulären
