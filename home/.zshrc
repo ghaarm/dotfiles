@@ -523,10 +523,14 @@ alias pianmac="qmk compile -kb beekeeb/piantor_pro -km piantor_colemak"
 
 alias pianwin="qmk compile -kb beekeeb/piantor_pro -km piantor_win"
 
+# zsh interpretiert ! auch innerhalb doppelter Anführungszeichen als History-Expansion, das untere deaktiviert die History Expansion
+
+setopt NO_BANG_HIST
+
 # Ploopy A+ – 180°-Konfiguration kompilieren
 ploopy180() {
   local SOURCE_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/!Docs iCloud/qmk-icloud"
-  local QMK_DIR="/private/tmp/ploopy-qmk-build"
+local QMK_DIR="$HOME/.local/share/ploopy-qmk-build"
   local TOOLCHAIN="/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/bin"
   local KEYMAP="ploopy-mac-180"
 
@@ -541,6 +545,22 @@ ploopy180() {
     "$SOURCE_DIR/"
 }
 
+ploopy180-win() {
+  local SOURCE_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/!Docs iCloud/qmk-icloud"
+local QMK_DIR="$HOME/.local/share/ploopy-qmk-build"
+  local TOOLCHAIN="/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/bin"
+  local KEYMAP="ploopy-win-180"
+
+  rsync -a \
+    "$SOURCE_DIR/$KEYMAP/" \
+    "$QMK_DIR/keyboards/ploopyco/aplus/keymaps/$KEYMAP/" &&
+
+    PATH="$TOOLCHAIN:$PATH" \
+    make -C "$QMK_DIR" "ploopyco/aplus/rev2_001:$KEYMAP" &&
+
+    cp "$QMK_DIR/ploopyco_aplus_rev2_001_${KEYMAP}.uf2" \
+    "$SOURCE_DIR/"
+}
 
 
 

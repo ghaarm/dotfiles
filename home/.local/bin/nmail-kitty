@@ -1,0 +1,4 @@
+#!/bin/zsh
+# Ein neues Kitty-OS-Fenster mit unveränderter Kitty-Konfiguration öffnen.
+umask 077
+exec /opt/homebrew/bin/kitty --title Notmuch /usr/bin/env NVIM_APPNAME=nvim-mail /opt/homebrew/bin/nvim -c MailLayout "$@"

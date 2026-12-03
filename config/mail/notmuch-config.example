@@ -1,0 +1,16 @@
+[database]
+path=/Users/g/Mail
+
+[user]
+name=Mail User
+primary_email=account1@example.invalid
+other_email=alias1@example.invalid;
+
+[new]
+tags=new;
+
+[maildir]
+synchronize_flags=true
+
+[search]
+exclude_tags=

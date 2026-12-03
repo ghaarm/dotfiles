@@ -1,0 +1,11 @@
+-- Das Plugin bietet D als Löschaktion an; während der Ersteinrichtung sperren.
+vim.keymap.set("n", "D", function()
+  vim.notify("Löschen ist bis zum kontrollierten Test deaktiviert", vim.log.levels.WARN)
+end, { buffer = true, desc = "Löschen deaktiviert" })
+vim.keymap.set("n", "dd", function()
+  vim.notify("Löschen ist bis zum kontrollierten Test deaktiviert", vim.log.levels.WARN)
+end, { buffer = true, desc = "Löschen deaktiviert" })
+vim.keymap.set("x", "d", function()
+  vim.notify("Löschen ist bis zum kontrollierten Test deaktiviert", vim.log.levels.WARN)
+end, { buffer = true, desc = "Löschen deaktiviert" })
+vim.keymap.set("n", "%", "<cmd>MailSync<cr>", { buffer = true, desc = "Mail synchronisieren" })

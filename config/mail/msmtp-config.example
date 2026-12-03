@@ -1,0 +1,17 @@
+# ~/.config/msmtp/config, Dateimodus 0600. Ohne default-Account schlägt ein unbekanntes From fehl.
+defaults
+auth on
+tls on
+tls_starttls on
+tls_trust_file system
+tls_certcheck on
+
+account account1
+host smtp.example.invalid
+port 587
+user account1@example.invalid
+from account1@example.invalid
+passwordeval /usr/bin/security find-generic-password -w -s nmail-smtp-account1 -a account1@example.invalid
+
+account account1_alias : account1
+from alias1@example.invalid

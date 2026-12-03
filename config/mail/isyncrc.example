@@ -1,0 +1,25 @@
+# Nur das zuerst getestete Konto als Channel anlegen. Ordnernamen beim Anbieter prüfen.
+IMAPAccount account1
+Host imap.example.invalid
+Port 993
+User account1@example.invalid
+TLSType IMAPS
+SystemCertificates yes
+PassCmd "/usr/bin/security find-generic-password -w -s nmail-imap-account1 -a account1@example.invalid"
+
+IMAPStore account1-remote
+Account account1
+
+MaildirStore account1-local
+SubFolders Verbatim
+Path ~/Mail/account1/
+Inbox ~/Mail/account1/INBOX
+
+Channel account1
+Far :account1-remote:
+Near :account1-local:
+Patterns INBOX Sent Drafts Archive Trash Spam
+Sync PullNew PullFlags PushFlags
+Create Near
+Remove None
+Expunge None

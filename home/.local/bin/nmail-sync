@@ -1,0 +1,103 @@
+#!/bin/bash
+set -u
+umask 077
+
+CONFIG_DIR="$HOME/.config/nmail"
+ACCOUNTS="$CONFIG_DIR/accounts"
+FOLDERS="$CONFIG_DIR/folders"
+ISYNCRC="$HOME/.config/isyncrc"
+NOTMUCH_CONFIG="$HOME/.notmuch-config"
+STATE_DIR="$HOME/.local/state/nmail"
+LOCK="$STATE_DIR/lock"
+LOG="$STATE_DIR/last-sync.log"
+STATUS="$STATE_DIR/status"
+
+if [ "${1:-}" = "--status" ]; then
+  if [ -f "$STATUS" ]; then cat "$STATUS"; else printf 'Noch kein Sync gestartet.\n'; fi
+  exit 0
+fi
+
+if [ ! -s "$ACCOUNTS" ] || [ ! -s "$FOLDERS" ] || [ ! -f "$ISYNCRC" ] || [ ! -f "$NOTMUCH_CONFIG" ]; then
+  printf 'nmail: Konten, Ordner, isyncrc oder Notmuch-Konfiguration fehlen.\n' >&2
+  exit 2
+fi
+
+mkdir -p "$STATE_DIR"
+chmod 700 "$STATE_DIR"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  printf 'nmail: Ein Sync läuft bereits (oder Lock ist verwaist): %s\n' "$LOCK" >&2
+  exit 3
+fi
+trap 'rmdir "$LOCK"' EXIT
+
+: > "$LOG"
+printf '%s: gestartet\n' "$(date '+%Y-%m-%d %H:%M:%S')" > "$STATUS"
+failures=0
+account_number=0
+
+while IFS= read -r account || [ -n "$account" ]; do
+  case "$account" in ''|\#*) continue ;; esac
+  if [[ ! "$account" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+    printf 'Ungültiger Kanalname in %s\n' "$ACCOUNTS" >> "$LOG"
+    failures=$((failures + 1))
+    continue
+  fi
+  if ! grep -q "^$account|" "$FOLDERS"; then
+    printf 'FEHLER: Ordnerzuordnung fehlt\n' >> "$LOG"
+    failures=$((failures + 1))
+    continue
+  fi
+  account_number=$((account_number + 1))
+  printf '%s: Konto %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$account_number" >> "$LOG"
+  if ! /opt/homebrew/bin/mbsync -c "$ISYNCRC" "$account" >/dev/null 2>&1; then
+    printf 'FEHLER: Abruf von Konto %s\n' "$account_number" >> "$LOG"
+    failures=$((failures + 1))
+  fi
+done < "$ACCOUNTS"
+
+if [ "${1:-}" != "--fetch-only" ]; then
+  if ! /opt/homebrew/bin/notmuch --config="$NOTMUCH_CONFIG" new >/dev/null 2>&1; then
+    printf 'FEHLER: notmuch new\n' >> "$LOG"
+    failures=$((failures + 1))
+  else
+    # Tags entsprechen den tatsächlichen lokalen Ordnern, nicht Empfängeradressen.
+    tags=(inbox sent draft archive trash spam)
+    queries=("" "" "" "" "" "")
+    while IFS='|' read -r account inbox sent drafts archive trash spam || [ -n "$account" ]; do
+      case "$account" in ''|\#*) continue ;; esac
+      if [[ ! "$account" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+        printf 'FEHLER: ungültiger Kontoname in folders\n' >> "$LOG"
+        failures=$((failures + 1))
+        continue
+      fi
+      folders=("$inbox" "$sent" "$drafts" "$archive" "$trash" "$spam")
+      for i in "${!tags[@]}"; do
+        tag="${tags[$i]}"
+        folder="${folders[$i]}"
+        [ -n "$folder" ] || continue
+        query="folder:\"$account/$folder\""
+        if [ -n "${queries[$i]}" ]; then queries[$i]="${queries[$i]} or "; fi
+        queries[$i]="${queries[$i]}$query"
+        if ! /opt/homebrew/bin/notmuch --config="$NOTMUCH_CONFIG" tag "+$tag" -- "$query" >/dev/null 2>&1; then
+          printf 'FEHLER: Tag %s\n' "$tag" >> "$LOG"
+          failures=$((failures + 1))
+        fi
+      done
+    done < "$FOLDERS"
+    for i in "${!tags[@]}"; do
+      if [ -n "${queries[$i]}" ]; then
+        tag="${tags[$i]}"
+        /opt/homebrew/bin/notmuch --config="$NOTMUCH_CONFIG" tag "-$tag" -- "tag:$tag and not (${queries[$i]})" >/dev/null 2>&1 || failures=$((failures + 1))
+      fi
+    done
+    /opt/homebrew/bin/notmuch --config="$NOTMUCH_CONFIG" tag -new -- tag:new >/dev/null 2>&1 || failures=$((failures + 1))
+  fi
+fi
+
+if [ "$failures" -eq 0 ]; then
+  printf '%s: OK\n' "$(date '+%Y-%m-%d %H:%M:%S')" > "$STATUS"
+else
+  printf '%s: %s Fehler; siehe %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$failures" "$LOG" > "$STATUS"
+fi
+cat "$STATUS"
+[ "$failures" -eq 0 ]

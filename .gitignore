@@ -8,6 +8,29 @@
 **/.netrc
 **/credentials*
 
+# Mailkonto-Konfiguration und lokale Maildaten (auch bei versehentlicher Kopie in ein Stow-Paket)
+**/.notmuch-config
+**/.notmuch/
+**/isyncrc
+**/.msmtprc
+**/msmtp/config
+**/nmail/accounts
+**/nmail/folders
+**/maildir/
+**/Mail/**/cur/
+**/Mail/**/new/
+**/Mail/**/tmp/
+**/.mbsyncstate*
+**/attachments/
+**/drafts/
+**/*.eml
+**/*.mbox
+**/*.sqlite*
+**/*.db
+**/*.db-*
+**/*.log
+**/.DS_Store
+
 # GnuPG and SSH private material
 **/.gnupg/
 **/gnupg/

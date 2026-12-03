@@ -1,0 +1,18 @@
+#!/bin/zsh
+umask 077
+
+# Beim Aufruf aus Kitty nur das aktuell fokussierte Kitty-OS-Fenster verschieben.
+if [[ -n ${KITTY_WINDOW_ID-} && -n ${KITTY_PID-} && -x /opt/homebrew/bin/aerospace ]]; then
+  focused=$(/opt/homebrew/bin/aerospace list-windows --focused --format '%{window-id}|%{app-bundle-id}|%{app-pid}' 2>/dev/null)
+  window_id=${focused%%|*}
+  app_id=${focused#*|}
+  app_id=${app_id%%|*}
+  app_pid=${focused##*|}
+  if [[ $app_id == net.kovidgoyal.kitty && $app_pid == $KITTY_PID && $window_id =~ '^[0-9]+$' ]]; then
+    /opt/homebrew/bin/aerospace move-node-to-workspace --focus-follows-window --window-id "$window_id" M \
+      || print -u2 'nmail: Kitty-Fenster konnte nicht nach M verschoben werden.'
+  fi
+fi
+
+export NVIM_APPNAME=nvim-mail
+exec /opt/homebrew/bin/nvim -c MailLayout "$@"

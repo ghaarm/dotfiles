@@ -1,0 +1,24 @@
+#!/bin/zsh
+set -euo pipefail
+
+background=false
+if [[ ${1:-} == --background ]]; then
+  background=true
+  shift
+fi
+if [[ $# != 1 ]]; then
+  print -u2 'Aufruf: mailviewer [--background] <privates .nmailview-Dokument>'
+  exit 2
+fi
+app=${NMAIL_VIEWER_APP:-${HOME}/.local/share/nmail/MailViewer.app}
+if [[ ! -d $app ]]; then
+  print -u2 'MailViewer.app fehlt; siehe config/mailviewer/README.md.'
+  exit 1
+fi
+if $background; then
+  exec /usr/bin/open -g -a "$app" "$1"
+fi
+/usr/bin/open -a "$app" "$1"
+if command -v aerospace >/dev/null 2>&1; then
+  aerospace workspace M >/dev/null 2>&1 || true
+fi
