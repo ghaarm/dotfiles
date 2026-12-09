@@ -1,0 +1,5 @@
+@-moz-document url("about:profiles") {
+  h1, h2 {
+    color: var(--lw-accent) !important;
+  }
+}

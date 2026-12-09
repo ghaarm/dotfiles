@@ -138,6 +138,8 @@ alias cdzsh="cd ~/dotfiles/home && nvim .zshrc"
 
 alias cdnvim="cd ~/dotfiles/config/nvim && nvim"
 
+alias cdmail="cd ~/dotfiles/config/mail && nvim"
+
 alias cdtemp="cd ~/dotfiles/config/nvim/templates && nvim"
 
 alias cdaero="cd ~/dotfiles/config/aerospace && nvim aerospace.toml"
@@ -171,6 +173,7 @@ cddracoon() {
 }
 
 # cd iCloud
+alias cdtrennung='/Users/g/Library/Mobile Documents/com~apple~CloudDocs/@Tabea & Golo iCloud/trennnung'
 
 alias cddesk="cd /Users/g/Desktop && nvim" 
 

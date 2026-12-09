@@ -17,11 +17,12 @@ return {
 
   opts = {
     debug = false, -- Log: stdpath('data')/typst-preview/log.txt
-    open_cmd = [[open -na "Google Chrome" --args --app="%s"]],
+    -- open_cmd = [[open -na "Google Chrome" --args --app="%s"]],
+    open_cmd = [[open -a "Orion" "%s"]],
     port = 0, -- freien Port automatisch wählen
     host = "127.0.0.1", -- Vorschau nur lokal bereitstellen
     invert_colors = "never", -- mögliche Werte: never, always, auto
-    partial_rendering = true, -- bei großen Dokumenten nur den sichtbaren Bereich rendern
+    partial_rendering = false, -- bei großen Dokumenten nur den sichtbaren Bereich rendern
     follow_cursor = false, -- kein automatisches Scrollen bei Cursorbewegungen
 
     -- Der Wrapper startet Tinymist in /, damit --root / korrekt aufgelöst wird.
@@ -72,50 +73,74 @@ return {
     --
     -- Schließt nur Chrome-Fenster mit einer lokalen Typst-Preview.
     -- Chrome selbst wird nicht beendet.
-    local function close_typst_chrome_window()
-      local script = [[
-        tell application "Google Chrome"
-          repeat with w in windows
-            try
-              if URL of active tab of w starts with "http://127.0.0.1:" then
-                close w
-              end if
-            end try
-          end repeat
-        end tell
-      ]]
+    -- local function close_typst_chrome_window()
+    --   local script = [[
+    --     tell application "Google Chrome"
+    --       repeat with w in windows
+    --         try
+    --           if URL of active tab of w starts with "http://127.0.0.1:" then
+    --             close w
+    --           end if
+    --         end try
+    --       end repeat
+    --     end tell
+    --   ]]
+    --
+    --   vim.system({ "osascript", "-e", script })
+    -- end
+    --
+    -- -- Startet bzw. stoppt die Typst-Vorschau.
+    -- -- Beim Stoppen wird zusätzlich das zugehörige Chrome-Fenster geschlossen.
+    -- local function toggle_typst_preview()
+    --   if preview_is_running() then
+    --     vim.cmd("TypstPreviewStop")
+    --     close_typst_chrome_window()
+    --   else
+    --     vim.cmd("TypstPreview")
+    --   end
+    -- end
+    --
+    -- -- Vorschau explizit stoppen und zugehöriges Chrome-Fenster schließen.
+    -- local function stop_typst_preview()
+    --   vim.cmd("TypstPreviewStop")
+    --   close_typst_chrome_window()
+    -- end
+    --
+    -- local function update_typst_inputs()
+    --   local was_running = preview_is_running()
+    --
+    --   -- Alte Vorschau zuerst beenden
+    --   if was_running then
+    --     vim.cmd("TypstPreviewStop")
+    --     close_typst_chrome_window()
+    --   end
+    --
+    --   -- Vorschau mit den aktuellen Parametern starten.
+    --   if was_running then
+    --     vim.cmd("TypstPreview")
+    --   end
+    -- end
 
-      vim.system({ "osascript", "-e", script })
-    end
-
-    -- Startet bzw. stoppt die Typst-Vorschau.
-    -- Beim Stoppen wird zusätzlich das zugehörige Chrome-Fenster geschlossen.
+    -- Vorschau starten oder stoppen
     local function toggle_typst_preview()
       if preview_is_running() then
         vim.cmd("TypstPreviewStop")
-        close_typst_chrome_window()
       else
         vim.cmd("TypstPreview")
       end
     end
 
-    -- Vorschau explizit stoppen und zugehöriges Chrome-Fenster schließen.
+    -- Vorschau stoppen
     local function stop_typst_preview()
       vim.cmd("TypstPreviewStop")
-      close_typst_chrome_window()
     end
 
+    -- Vorschau bei geänderten Touying-Parametern neu starten
     local function update_typst_inputs()
       local was_running = preview_is_running()
 
-      -- Alte Vorschau zuerst beenden
       if was_running then
         vim.cmd("TypstPreviewStop")
-        close_typst_chrome_window()
-      end
-
-      -- Vorschau mit den aktuellen Parametern starten.
-      if was_running then
         vim.cmd("TypstPreview")
       end
     end

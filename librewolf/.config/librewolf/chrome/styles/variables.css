@@ -1,0 +1,11 @@
+:root {
+  --lw-compact-tab-height: 30px;
+  --lw-toolbar-padding: 5px;
+  --lw-accent: #5e81ac;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lw-accent: #81a1c1;
+  }
+}

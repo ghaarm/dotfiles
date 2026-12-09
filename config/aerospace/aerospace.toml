@@ -276,6 +276,10 @@ run = "move-node-to-workspace B"
 if.app-id = 'app.zen-browser.zen'
 run = "move-node-to-workspace B"
 
+[[on-window-detected]]
+if.app-id = 'net.librewolf.librewolf'
+run = "move-node-to-workspace B"
+
 # [[on-window-detected]]
 # if.app-id = 'com.goodsnooze.MenuGPT'
 # run = "move-node-to-workspace T"
@@ -420,9 +424,20 @@ run = 'layout floating'
 if.app-id = 'com.ThomsonResearchSoft.EndNote'
 run = "move-node-to-workspace V"
 
+# [[on-window-detected]]
+# if.app-id = 'org.zotero.zotero'
+# run = "move-node-to-workspace Z"
+
+# Zotero-Bestätigungsdialog
 [[on-window-detected]]
 if.app-id = 'org.zotero.zotero'
-run = "move-node-to-workspace Z"
+if.window-title-regex-substring = '^(Remove from Collection|Move to Trash|Select a File|New Collection)$'
+run = 'layout floating'
+
+# Zotero-Hauptfenster standardmäßig nach Z
+[[on-window-detected]]
+if.app-id = 'org.zotero.zotero'
+run = 'move-node-to-workspace Z'
 
 [[on-window-detected]]
 if.app-id = 'com.apple.Safari.WebApp.9150FC05-5B0A-4147-9121-2F2032AFD861'

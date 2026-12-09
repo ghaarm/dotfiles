@@ -1,0 +1,3 @@
+#nav-bar {
+  --toolbarbutton-inner-padding: var(--lw-toolbar-padding);
+}

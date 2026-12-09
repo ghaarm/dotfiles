@@ -288,6 +288,48 @@ snippet ms "Kalligrafische Schrift" w
 #   #text(size: 8pt)[Quelle: #cite(<${4:key}>, supplement: [S. ${5:seite}])]
 #   ${0}
 
+snippet figpng-float-breit "png float parent = breit"
+  #figure(
+    placement: auto,
+    scope: "parent", // breits Bild über 2 spalten
+    image("./bilder-latex/${1:name}.png", width: 90%),
+    caption: [${3:titel}
+    #quelle[#cite(<${4:quelle-name}>, supplement: [S. ${5:seite}])]],
+  ) 
+  <fig:${2:label}>
+
+
+snippet pngfig-float-breit "png float parent = breit"
+  #figure(
+    placement: auto,
+    scope: "parent", // breits Bild über 2 spalten
+    image("./bilder-latex/${1:name}.png", width: 90%),
+    caption: [${3:titel}
+    #quelle[#cite(<${4:quelle-name}>, supplement: [S. ${5:seite}])]],
+  ) 
+  <fig:${2:label}>
+
+snippet figpng-float-single "png float 1 spalte"
+  #figure(
+    placement: auto,
+    // scope: "parent", // breits Bild über 2 spalten
+    image("./bilder-latex/${1:name}.png", width: 90%),
+    caption: [${3:titel}
+    #quelle[#cite(<${4:quelle-name}>, supplement: [S. ${5:seite}])]],
+  ) 
+  <fig:${2:label}>
+
+snippet pngfig-float-single "png float 1 spalte"
+  #figure(
+    placement: auto,
+    // scope: "parent", // breits Bild über 2 spalten
+    image("./bilder-latex/${1:name}.png", width: 90%),
+    caption: [${3:titel}
+    #quelle[#cite(<${4:quelle-name}>, supplement: [S. ${5:seite}])]],
+  ) 
+  <fig:${2:label}>
+
+
 # snippet pngfigup "PNG-Abbildung mit Quelle" b
 #   #figure(
 #     image("./bilder-latex/${1:datei.png}", width: 100%),
@@ -437,10 +479,10 @@ snippet ign-comment "Kommentar"
 snippet no-comment "Kommentar"
   // nicht kommentieren${0}
 
-snippet comment-latex-comment-next "Kommentar"
+snippet comment-typst-comment-next "Kommentar"
   // dies kommentieren${0}
 
-snippet comment-latex-uncomment-next "Kommentar"
+snippet comment-typst-uncomment-next "Kommentar"
   // dies aktivieren${0}
 
 snippet latred "Roter Text"
@@ -559,3 +601,16 @@ snippet setspace-touying "set space touying"
 
 snippet linebreak "#linebreak()"
   #linebreak()
+
+snippet newpage "#pagebreak()"
+  #pagebreak()
+
+snippet newpage-columns "pagebreak bei columns"
+  ]
+
+  #pagebreak()
+
+  #columns(2, gutter: 7mm)[
+
+snippet newcolumn "#colbreak()"
+  #colbreak()
