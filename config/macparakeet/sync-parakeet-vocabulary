@@ -1,12 +1,14 @@
 #!/bin/zsh
 
-set -e
+set -euo pipefail
 
 DIR="$HOME/dotfiles/config/macparakeet"
 OUTPUT="$DIR/vocabulary.json"
-CLI="/Applications/MacParakeet.app/Contents/MacOS/macparakeet-cli"
+# CLI="/Applications/MacParakeet.app/Contents/MacOS/macparakeet-cli"
+CLI="macparakeet-cli" # weil ich bereits einen Symlink eingerichtet habe
 
 python3 - "$DIR" "$OUTPUT" <<'PY'
+import csv
 import json
 import sys
 from datetime import datetime, timezone
@@ -21,8 +23,11 @@ files = [
     directory / "englisch-vocabulary.txt",
 ]
 
+corrections_file = directory / "corrections.tsv"
+
 words = {}
 
+# 1. Fachbegriffe (Anchors)
 for file in files:
     for line in file.read_text(encoding="utf-8").splitlines():
         word = line.strip()
@@ -30,21 +35,64 @@ for file in files:
         if not word or word.startswith("#"):
             continue
 
-        # MacParakeet behandelt Wörter case-insensitiv.
-        words.setdefault(word.casefold(), word)
+        words.setdefault(
+            word.casefold(),
+            {
+                "word": word,
+                "isEnabled": True,
+            }
+        )
 
+# 2. Systematische Fehlerkorrekturen
+if corrections_file.exists():
+    with corrections_file.open(encoding="utf-8", newline="") as f:
+        reader = csv.reader(f, delimiter="\t")
+
+        for line_number, row in enumerate(reader, 1):
+            if not row or not any(cell.strip() for cell in row):
+                continue
+
+            if row[0].strip().startswith("#"):
+                continue
+
+            if len(row) != 2:
+                raise ValueError(
+                    f"{corrections_file}:{line_number}: "
+                    "Erwartet: Fehler<TAB>Korrektur"
+                )
+
+            wrong, correct = (cell.strip() for cell in row)
+
+            if not wrong or not correct:
+                raise ValueError(
+                    f"{corrections_file}:{line_number}: "
+                    "Leere Spalte"
+                )
+
+            key = wrong.casefold()
+
+            if key in words:
+                print(
+                    f"Hinweis: '{wrong}' überschreibt "
+                    "einen bestehenden Eintrag"
+                )
+
+            words[key] = {
+                "word": wrong,
+                "replacement": correct,
+                "isEnabled": True,
+            }
+
+# 3. JSON-Bundle erstellen
 bundle = {
     "schema": "macparakeet.vocabulary",
     "version": 1,
-    "exportedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-    "appVersion": "0.8.9",
-    "customWords": [
-        {
-            "word": word,
-            "isEnabled": True,
-        }
-        for word in words.values()
-    ],
+    "exportedAt": datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z"),
+    "appVersion": "5.1.0",
+    "customWords": list(words.values()),
     "textSnippets": [],
 }
 
@@ -53,7 +101,16 @@ output.write_text(
     encoding="utf-8",
 )
 
-print(f"{len(words)} Wörter → {output}")
+anchors = sum(
+    1 for word in words.values()
+    if "replacement" not in word
+)
+corrections = len(words) - anchors
+
+print(f"Anchors:     {anchors}")
+print(f"Korrekturen: {corrections}")
+print(f"Gesamt:      {len(words)}")
+print(f"Export:      {output}")
 PY
 
 echo
@@ -63,3 +120,6 @@ echo "Prüfe Import ..."
 echo
 echo "Synchronisiere Vocabulary ..."
 "$CLI" vocab import --input "$OUTPUT" --policy replace-all
+
+echo
+echo "Synchronisation abgeschlossen."

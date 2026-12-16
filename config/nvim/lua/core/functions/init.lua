@@ -1,4 +1,5 @@
 require("core.functions.directory-index")
+require("core.functions.get-cwd")
 require("core.functions.fill-template")
 require("core.functions.jump-closing")
 require("core.functions.kanban-heute-sync").setup()
