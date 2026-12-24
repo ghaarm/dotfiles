@@ -83,6 +83,8 @@ return {
     lazy = false,
 
     opts = {
+      -- Auf NixOS zuerst systemseitige Werkzeuge nutzen; Mason bleibt Fallback.
+      PATH = require("core.platform").is_nixos and "append" or "prepend",
       ui = {
         icons = {
           package_installed = "✓",

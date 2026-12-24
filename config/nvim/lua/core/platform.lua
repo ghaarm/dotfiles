@@ -4,6 +4,8 @@ local M = {}
 
 M.is_mac = vim.fn.has("mac") == 1
 M.is_linux = vim.fn.has("linux") == 1
+-- Nix-Darwin bleibt bei der bisherigen macOS-Konfiguration.
+M.is_nixos = M.is_linux and vim.fn.isdirectory("/run/current-system/sw/bin") == 1
 
 local home = vim.uv.os_homedir()
 
