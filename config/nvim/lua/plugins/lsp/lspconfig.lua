@@ -193,6 +193,17 @@ return {
       filetypes = { "xml" },
     })
     vim.lsp.enable("lemminx")
+
+    -- Auf NixOS stellt Nix alle Server bereit; Mason aktiviert sie dort nicht.
+    if require("core.platform").is_nixos then
+      vim.lsp.config("r_language_server", {
+        cmd = { "r-languageserver" },
+      })
+      vim.lsp.enable({
+        "ts_ls", "cssls", "tailwindcss", "svelte", "graphql",
+        "emmet_ls", "prismals", "r_language_server", "marksman", "yamlls",
+      })
+    end
     -- TypeScript
     -- vim.lsp.config("tsserver", {})
     -- vim.lsp.enable("tsserver")

@@ -80,6 +80,7 @@
 return {
   {
     "mason-org/mason.nvim",
+    enabled = not require("core.platform").is_nixos,
     lazy = false,
 
     opts = {
@@ -97,6 +98,7 @@ return {
 
   {
     "mason-org/mason-lspconfig.nvim",
+    enabled = not require("core.platform").is_nixos,
 
     dependencies = {
       "mason-org/mason.nvim",
@@ -144,6 +146,7 @@ return {
 
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
+    enabled = not require("core.platform").is_nixos,
 
     dependencies = {
       "mason-org/mason.nvim",
