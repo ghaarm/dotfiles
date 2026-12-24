@@ -1,6 +1,6 @@
 local source = {}
 
-local bib_path = vim.fn.expand("~/Library/texmf/bibtex/bib/Zotero.bib")
+local bib_path = require("core.platform").bibfile
 
 local cache = {
   mtime = nil,

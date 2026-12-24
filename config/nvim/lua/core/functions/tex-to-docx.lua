@@ -14,7 +14,7 @@ function M.tex_to_docx()
   local stem = vim.fn.fnamemodify(tex, ":t:r")
   local output = dir .. "/" .. stem .. ".docx"
 
-  local bib = vim.fn.expand("~/Library/texmf/bibtex/bib/Zotero.bib")
+  local bib = require("core.platform").bibfile
 
   if vim.fn.filereadable(bib) == 0 then
     vim.notify("Bib-Datei nicht gefunden: " .. bib, vim.log.levels.ERROR)

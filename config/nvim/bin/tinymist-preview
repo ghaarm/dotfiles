@@ -1,3 +1,11 @@
 #!/bin/sh
 cd / || exit 1
-exec "$HOME/.local/share/nvim/typst-preview/tinymist-darwin-arm64" "$@"
+# Den bisherigen Preview-Binary auf Apple Silicon beibehalten.
+if [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ]; then
+    binary="$HOME/.local/share/nvim/typst-preview/tinymist-darwin-arm64"
+    if [ -x "$binary" ]; then
+        exec "$binary" "$@"
+    fi
+fi
+# Linux bzw. weitere Macs: das systemseitige Tinymist aus dem PATH nutzen.
+exec tinymist "$@"

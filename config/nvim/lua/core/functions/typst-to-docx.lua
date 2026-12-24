@@ -20,7 +20,7 @@ function M.typst_to_docx()
 
   local dir = vim.fs.dirname(source)
   local output = vim.fn.fnamemodify(source, ":r") .. ".docx"
-  local bib = vim.fn.expand("~/Library/texmf/bibtex/bib/Zotero.bib")
+  local bib = require("core.platform").bibfile
   if vim.fn.filereadable(bib) ~= 1 then
     vim.notify("Bib-Datei nicht gefunden: " .. bib, vim.log.levels.ERROR)
     return

@@ -125,7 +125,7 @@ return {
             -- { id = "no_cite", cite_marker = "%s" },
           },
           format = "no_cite",
-          global_files = { "/Users/g/Library/texmf/bibtex/bib/Zotero.bib" },
+          global_files = { require("core.platform").bibfile },
           search_keys = { "author", "year", "title" },
           citation_format = "{{author}} ({{year}}), {{title}}.",
           citation_trim_firstname = true,

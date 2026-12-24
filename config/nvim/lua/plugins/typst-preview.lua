@@ -18,7 +18,7 @@ return {
   opts = {
     debug = false, -- Log: stdpath('data')/typst-preview/log.txt
     -- open_cmd = [[open -na "Google Chrome" --args --app="%s"]],
-    open_cmd = [[open -a "Orion" "%s"]],
+    open_cmd = require("core.platform").typst_preview_open_cmd,
     port = 0, -- freien Port automatisch wählen
     host = "127.0.0.1", -- Vorschau nur lokal bereitstellen
     invert_colors = "never", -- mögliche Werte: never, always, auto
