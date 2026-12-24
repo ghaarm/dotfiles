@@ -224,7 +224,10 @@ cdcodexprojlat() {
 #
 # alias cd10o2proj='builtin cd "/Users/g/Library/Mobile Documents/iCloud~md~obsidian/Documents/10o2-icloud/10o2-project-list" && nvim'
 
-alias cdlinux="cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/'!Docs iCloud'/linux && nvim" 
+alias cdlinux="cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/'!Docs iCloud'/linux-icloud && nvim" 
+
+alias cdnix="cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/'!Docs iCloud'/linux-nix-os-icloud && nvim" 
+
 
 alias cdphd="cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/'!Docs iCloud'/phd-pmu && nvim" 
 
@@ -705,4 +708,15 @@ parakeet() {
 # Start MacParakeet once when the first Kitty shell starts
 if [[ "$TERM" == "xterm-kitty" ]] && ! pgrep -x MacParakeet >/dev/null; then
   "$HOME/.local/bin/parakeet"
+fi
+
+# Nix-Darwin: Nix vor Homebrew
+if [[ "$OSTYPE" == darwin* && -d /run/current-system/sw/bin ]]; then
+    typeset -U path PATH
+    path=(/run/current-system/sw/bin "${path[@]}")
+    if [[ -x /run/current-system/sw/bin/node ]]; then
+        # npm globals must live outside the read-only Nix store.
+        export NPM_CONFIG_PREFIX="$HOME/.local/npm"
+        path=(/run/current-system/sw/bin "$NPM_CONFIG_PREFIX/bin" "${path[@]}")
+    fi
 fi

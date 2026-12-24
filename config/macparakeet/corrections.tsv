@@ -1,4 +1,5 @@
-# Falsche Erkennung	Korrekte Schreibweise
-Dex Medetomidin Dexmedetomidin
-Noradrenalien Noradrenalin
-Peep PEEP
+# Falsche Erkennung Tabulator Korrekte Schreibweise
+# :setlocal noexpandtab weil sonst ein tab drücken einfach nur leerzeichen macht
+Dex Medetomidin	Dexmedetomidin
+Noradrenalien	Noradrenalin
+Peep	PEEP
